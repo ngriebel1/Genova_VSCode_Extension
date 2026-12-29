@@ -1,10 +1,11 @@
 {
   "publisher": "ngriebel1",
+  "icon": "./mascotImage.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com"
+    "url": "https://github.com/ngriebel1/Genova_VSCode_Extension"
   },
-  
+
   "name": "genova-language",
   "displayName": ".gnv",
   "description": "Visual Studio Code extension for the Genova Programming Language. ",
