@@ -1,0 +1,31 @@
+{
+  "publisher": "ngriebel1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com"
+  },
+  
+  "name": "genova-language",
+  "displayName": ".gnv",
+  "description": "Visual Studio Code extension for the Genova Programming Language. ",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [{
+      "id": "genova",
+      "aliases": ["Genova", "genova"],
+      "extensions": [".gnv",".genova"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "genova",
+      "scopeName": "source.genova",
+      "path": "./syntaxes/genova.tmLanguage.json"
+    }]
+  }
+}

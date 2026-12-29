@@ -1,0 +1,184 @@
+{
+  "$schema": "https://githubusercontent.com",
+  "name": "Genova",
+  "scopeName": "source.genova",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#characters" },
+    { "include": "#booleans" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#modifiers" },
+    { "include": "#function-calls" },
+    { "include": "#operators" },
+    { "include": "#punctuation" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.genova",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.genova",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.genova",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.genova",
+          "match": "\\\\[ntrb\"\\\\]"
+        },
+        {
+          "name": "invalid.illegal.escape.genova",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "characters": {
+      "name": "string.quoted.single.genova",
+      "begin": "'",
+      "end": "'|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.genova",
+          "match": "\\\\[nt'\\\\]"
+        },
+        {
+          "name": "invalid.illegal.escape.genova",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "booleans": {
+      "name": "constant.language.boolean.genova",
+      "match": "\\b(true|false)\\b"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.genova",
+          "match": "\\b[0-9]+\\.[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.genova",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.genova",
+          "match": "\\b(if|else|while|for|return|yield|switch|case|default|break|continue|do)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.genova",
+          "match": "\\b(bool|int8|int16|int|long|float|double|char|char16|char32|string|void|auto|object|struct|enum)\\b"
+        }
+      ]
+    },
+    "modifiers": {
+      "patterns": [
+        {
+          "name": "storage.modifier.genova",
+          "match": "\\b(const|static|dynamic|signed|unsigned)\\b"
+        }
+      ]
+    },
+    "function-calls": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.genova"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.genova",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.genova",
+          "match": "(<<=|>>=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=)"
+        },
+        {
+          "name": "keyword.operator.logical.genova",
+          "match": "(\\|\\||&&|!)"
+        },
+        {
+          "name": "keyword.operator.comparison.genova",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.bitwise.genova",
+          "match": "(<<|>>|\\^\\^|&|\\||\\^|~)"
+        },
+        {
+          "name": "keyword.operator.increment-decrement.genova",
+          "match": "(\\+\\+|--)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.genova",
+          "match": "(\\+|-|\\*|/|%)"
+        },
+        {
+          "name": "keyword.operator.assignment.genova",
+          "match": "="
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.genova",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.genova",
+          "match": ","
+        },
+        {
+          "name": "punctuation.section.block.begin.genova",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.genova",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.section.parens.begin.genova",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.genova",
+          "match": "\\)"
+        }
+      ]
+    },
+    "identifiers": {
+      "name": "variable.other.genova",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+    }
+  }
+}
