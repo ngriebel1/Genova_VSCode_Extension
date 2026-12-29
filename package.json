@@ -9,7 +9,7 @@
   "name": "genova-language",
   "displayName": ".gnv",
   "description": "Visual Studio Code extension for the Genova Programming Language. ",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.150.0"
   },
